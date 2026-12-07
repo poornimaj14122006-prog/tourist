@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3d6c4"/>
+      <stop offset="45%" stop-color="#f7e8d8"/>
+      <stop offset="100%" stop-color="#d7c2b8"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#f7efe7" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.28" cy="0.32" r="0.22">
+      <stop offset="0%" stop-color="#fff8ee"/>
+      <stop offset="55%" stop-color="#f3b08e" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f3b08e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#sun)"/>
+  <!-- Distant Higashiyama hills -->
+  <path d="M0 410 Q210 310 430 370 T860 340 T1200 390 L1200 675 L0 675 Z" fill="#9a8c98" opacity="0.55"/>
+  <path d="M0 460 Q280 370 570 430 T1020 390 L1200 420 L1200 675 L0 675 Z" fill="#6b5b6e" opacity="0.72"/>
+  <rect x="0" y="340" width="1200" height="190" fill="url(#mist)"/>
+  <!-- Five-story pagoda silhouette -->
+  <g transform="translate(760,165)" fill="#2d232e">
+    <rect x="73" y="0" width="6" height="58" rx="3"/>
+    <path d="M40 58 Q76 46 112 58 L104 68 L48 68 Z"/>
+    <rect x="52" y="68" width="48" height="26"/>
+    <path d="M30 94 Q76 80 122 94 L112 106 L40 106 Z"/>
+    <rect x="44" y="106" width="64" height="30"/>
+    <path d="M22 136 Q76 120 130 136 L118 150 L34 150 Z"/>
+    <rect x="38" y="150" width="76" height="34"/>
+    <path d="M12 184 Q76 165 140 184 L126 200 L26 200 Z"/>
+    <rect x="32" y="200" width="88" height="40"/>
+    <path d="M0 240 Q76 218 152 240 L136 258 L16 258 Z"/>
+    <rect x="26" y="258" width="100" height="90"/>
+  </g>
+  <!-- Maple grove foreground & machiya roof -->
+  <path d="M0 530 Q180 485 370 520 T780 510 T1200 545 L1200 675 L0 675 Z" fill="#2b2129"/>
+  <path d="M0 575 L250 515 L440 575 L440 675 L0 675 Z" fill="#1e171d"/>
+  <!-- Glowing paper lantern -->
+  <g transform="translate(310,485)">
+    <rect x="14" y="0" width="4" height="22" fill="#1e171d"/>
+    <ellipse cx="16" cy="36" rx="14" ry="18" fill="#f7a072"/>
+    <ellipse cx="16" cy="36" rx="8" ry="11" fill="#ffe5c4"/>
+  </g>
+  <!-- Crimson autumn maple clusters -->
+  <g fill="#b94439" opacity="0.92">
+    <circle cx="150" cy="435" r="78"/>
+    <circle cx="235" cy="465" r="62"/>
+    <circle cx="95" cy="485" r="56"/>
+    <circle cx="1040" cy="445" r="88"/>
+    <circle cx="965" cy="480" r="64"/>
+  </g>
+  <g fill="#d96b43" opacity="0.82">
+    <circle cx="195" cy="410" r="48"/>
+    <circle cx="1010" cy="410" r="52"/>
+    <circle cx="1125" cy="470" r="58"/>
+  </g>
+</svg>

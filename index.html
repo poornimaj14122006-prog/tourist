@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VOYA — Curated Travel Selection &amp; Custom Trip Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Voya Travel Home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-text">
+          <strong>VOYA</strong>
+          <small>Travel Selection Studio</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#explore">Destinations</a>
+        <a href="#style-matcher">Trip Matcher</a>
+        <a href="#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost" id="open-compare-header" aria-label="Open destination comparison">
+          <span>Compare</span>
+          <span class="pill-count" id="compare-count-badge">0</span>
+        </button>
+        <button type="button" class="btn btn-primary-outline" id="open-shortlist-btn" aria-label="Open saved travel shortlist">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Saved Trips</span>
+          <span class="pill-count" id="shortlist-count-badge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section + Quick Travel Selection Bar -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/amalfi.jpg" alt="Sun-drenched Amalfi Coast cliffside overlooking turquoise sea" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-copy">
+        <span class="eyebrow">Tailored Journeys · Instant Configuration</span>
+        <h1>Select how the world <em>moves</em> you.</h1>
+        <p class="hero-subtitle">
+          Filter destinations by landscape, travel style, and budget—then customize your flights, boutique stays, meal plans, and private experiences in real time.
+        </p>
+      </div>
+
+      <!-- Interactive Quick Selector Card -->
+      <form class="selector-dock" id="quick-selector-form" aria-label="Quick travel selection options">
+        <div class="dock-field">
+          <label for="dock-search">Where or What</label>
+          <input type="text" id="dock-search" placeholder="Italy, Kyoto, Aurora, Beach..." autocomplete="off" />
+        </div>
+
+        <div class="dock-field">
+          <label for="dock-style">Travel Style</label>
+          <select id="dock-style">
+            <option value="all">Any Style</option>
+            <option value="Luxury Retreat">Luxury Retreat</option>
+            <option value="Cultural Immersion">Cultural Immersion</option>
+            <option value="Adventure & Trek">Adventure &amp; Trek</option>
+            <option value="Slow & Wellness">Slow &amp; Wellness</option>
+          </select>
+        </div>
+
+        <div class="dock-field">
+          <label for="dock-month">Departure</label>
+          <select id="dock-month">
+            <option value="Flexible">Flexible Dates</option>
+            <option value="Spring (Mar–May)">Spring (Mar–May)</option>
+            <option value="Summer (Jun–Aug)">Summer (Jun–Aug)</option>
+            <option value="Autumn (Sep–Nov)">Autumn (Sep–Nov)</option>
+            <option value="Winter (Dec–Feb)">Winter (Dec–Feb)</option>
+          </select>
+        </div>
+
+        <div class="dock-field">
+          <label for="dock-duration">Duration</label>
+          <select id="dock-duration">
+            <option value="4">Short Escape (4 Nights)</option>
+            <option value="7" selected>Classic Week (7 Nights)</option>
+            <option value="10">Extended (10 Nights)</option>
+            <option value="14">Grand Tour (14 Nights)</option>
+          </select>
+        </div>
+
+        <div class="dock-field dock-travelers">
+          <label>Travelers</label>
+          <div class="stepper-inline">
+            <button type="button" class="stepper-btn" id="hero-travelers-minus" aria-label="Decrease travelers">−</button>
+            <span id="hero-travelers-value">2 Adults</span>
+            <button type="button" class="stepper-btn" id="hero-travelers-plus" aria-label="Increase travelers">+</button>
+          </div>
+        </div>
+
+        <div class="dock-action">
+          <button type="submit" class="btn btn-accent btn-lg" id="hero-explore-btn">
+            <span id="hero-match-count">6 Trips</span> Match →
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Explore & Selection Section -->
+  <main>
+    <section class="explore-section" id="explore">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Curated Collection</span>
+            <h2>Choose Your Destination &amp; Travel Options</h2>
+          </div>
+          <div class="sort-controls">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="recommended">Curator's Pick</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="flight-asc">Shortest Flight</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category / Vibe Filter Pills + Budget Tier -->
+        <div class="filter-bar" role="region" aria-label="Destination filters">
+          <div class="vibe-pills" id="vibe-pills">
+            <button type="button" class="filter-pill active" data-vibe="all">All Landscapes</button>
+            <button type="button" class="filter-pill" data-vibe="Coastal & Islands">Coastal &amp; Islands</button>
+            <button type="button" class="filter-pill" data-vibe="Cultural Cities">Cultural Cities</button>
+            <button type="button" class="filter-pill" data-vibe="Alpine & Peaks">Alpine &amp; Peaks</button>
+            <button type="button" class="filter-pill" data-vibe="Desert & Sanctuary">Desert &amp; Sanctuary</button>
+            <button type="button" class="filter-pill" data-vibe="Tropical Jungle">Tropical Jungle</button>
+            <button type="button" class="filter-pill" data-vibe="Nordic & Aurora">Nordic &amp; Aurora</button>
+          </div>
+
+          <div class="tier-toggles" id="tier-toggles" aria-label="Budget tier filter">
+            <button type="button" class="tier-btn active" data-tier="all">All Tiers</button>
+            <button type="button" class="tier-btn" data-tier="explorer">$ Smart</button>
+            <button type="button" class="tier-btn" data-tier="boutique">$$ Boutique</button>
+            <button type="button" class="tier-btn" data-tier="luxury">$$$ Signature</button>
+          </div>
+        </div>
+
+        <div class="active-filter-summary" id="active-filter-summary">
+          <span id="results-count-label">Showing 6 curated destinations for 2 travelers · 7 nights</span>
+          <button type="button" class="link-btn hidden" id="reset-filters-btn">Reset all filters</button>
+        </div>
+
+        <!-- Destinations Grid -->
+        <div class="destinations-grid" id="destinations-grid">
+          <!-- Cards populated dynamically by app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state hidden" id="empty-state">
+          <div class="empty-icon">🧭</div>
+          <h3>No destinations match that exact combination</h3>
+          <p>Try broadening your budget tier or switching to another travel style.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-btn">Show All Destinations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Travel Style Matcher Quiz -->
+    <section class="matcher-section" id="style-matcher">
+      <div class="container">
+        <div class="matcher-card">
+          <div class="matcher-left">
+            <span class="section-kicker">Interactive Trip Selector</span>
+            <h2>Not sure which journey fits best?</h2>
+            <p>Pick your ideal rhythm, scenery, and comfort level—we will calculate your highest-match destination and pre-fill your trip options.</p>
+
+            <div class="quiz-group">
+              <span class="quiz-label">1. What pace restores you?</span>
+              <div class="quiz-options" data-quiz="pace">
+                <button type="button" class="quiz-chip active" data-val="slow">Slow mornings &amp; spa rituals</button>
+                <button type="button" class="quiz-chip" data-val="active">Alpine hikes &amp; outdoor exploration</button>
+                <button type="button" class="quiz-chip" data-val="culture">Architecture, dining &amp; local craft</button>
+              </div>
+            </div>
+
+            <div class="quiz-group">
+              <span class="quiz-label">2. Which climate calls to you?</span>
+              <div class="quiz-options" data-quiz="climate">
+                <button type="button" class="quiz-chip active" data-val="warm">Sunlit coast &amp; warm breeze</button>
+                <button type="button" class="quiz-chip" data-val="crisp">Crisp mountain or Nordic air</button>
+                <button type="button" class="quiz-chip" data-val="arid">Starry desert &amp; golden twilight</button>
+              </div>
+            </div>
+
+            <div class="quiz-group">
+              <span class="quiz-label">3. Preferred stay personality</span>
+              <div class="quiz-options" data-quiz="stay">
+                <button type="button" class="quiz-chip active" data-val="boutique">Design-led boutique hotel</button>
+                <button type="button" class="quiz-chip" data-val="sanctuary">Private villa or eco-sanctuary</button>
+                <button type="button" class="quiz-chip" data-val="heritage">Heritage inn, ryokan, or chalet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="matcher-right" id="matcher-result-box">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How Selection Works -->
+    <section class="process-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Seamless Planning</span>
+          <h2>Three Steps from Inspiration to Boarding Pass</h2>
+        </div>
+        <div class="process-grid">
+          <article class="process-step">
+            <span class="step-num">01</span>
+            <h3>Filter &amp; Compare</h3>
+            <p>Narrow down destinations by landscape, departure season, budget tier, and group size—or compare up to three trips side by side.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">02</span>
+            <h3>Customize Every Option</h3>
+            <p>Tailor cabin class, curated stays, meal plans, and local experiences while watching your itemized price and itinerary update live.</p>
+          </article>
+          <article class="process-step">
+            <span class="step-num">03</span>
+            <h3>Save or Confirm Selection</h3>
+            <p>Bookmark custom configurations to your shortlist or generate an instant Travel Selection Pass with your tailored day-by-day plan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">VOYA · Travel Selection Studio</strong>
+        <p>Interactive destination selector &amp; custom journey configurator.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#explore">Explore Trips</a>
+        <a href="#style-matcher">Trip Matcher</a>
+        <button type="button" class="link-btn" id="footer-shortlist-link">Saved Shortlist</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Comparison Bar -->
+  <div class="compare-tray hidden" id="compare-tray" role="region" aria-label="Selected trips to compare">
+    <div class="container compare-tray-inner">
+      <div class="compare-items-preview" id="compare-items-preview"></div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn-ghost-light" id="clear-compare-btn">Clear</button>
+        <button type="button" class="btn btn-accent" id="open-compare-modal-btn">Compare Side-by-Side</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trip Customizer Modal (Full Travel Selection Options) -->
+  <div class="modal-backdrop hidden" id="configurator-modal" role="dialog" aria-modal="true" aria-labelledby="modal-dest-title">
+    <div class="modal-shell configurator-shell">
+      <button type="button" class="modal-close" id="close-configurator-btn" aria-label="Close trip configurator">✕</button>
+
+      <div class="configurator-grid">
+        <!-- Left: Options Selection -->
+        <div class="configurator-options">
+          <div class="config-hero-banner">
+            <img id="modal-dest-img" src="" alt="" />
+            <div class="config-hero-meta">
+              <span class="badge" id="modal-dest-vibe"></span>
+              <h2 id="modal-dest-title"></h2>
+              <p id="modal-dest-subtitle"></p>
+            </div>
+          </div>
+
+          <div class="config-section">
+            <h3>1. Trip Basics &amp; Travelers</h3>
+            <div class="basics-grid">
+              <div class="form-control">
+                <label for="cfg-duration">Duration</label>
+                <select id="cfg-duration">
+                  <option value="4">4 Nights · Express Escape</option>
+                  <option value="7">7 Nights · Classic Week</option>
+                  <option value="10">10 Nights · Deep Dive</option>
+                  <option value="14">14 Nights · Grand Tour</option>
+                </select>
+              </div>
+              <div class="form-control">
+                <label for="cfg-month">Preferred Season / Month</label>
+                <select id="cfg-month">
+                  <option value="Spring (Mar–May)">Spring (Mar–May)</option>
+                  <option value="Summer (Jun–Aug)">Summer (Jun–Aug)</option>
+                  <option value="Autumn (Sep–Nov)">Autumn (Sep–Nov)</option>
+                  <option value="Winter (Dec–Feb)">Winter (Dec–Feb)</option>
+                </select>
+              </div>
+              <div class="form-control">
+                <label>Travelers</label>
+                <div class="stepper-box">
+                  <button type="button" id="cfg-travelers-minus" aria-label="Decrease travelers">−</button>
+                  <span id="cfg-travelers-display">2 Travelers</span>
+                  <button type="button" id="cfg-travelers-plus" aria-label="Increase travelers">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-section">
+            <h3>2. Flight &amp; Arrival Class</h3>
+            <div class="option-cards-grid" id="cfg-transport-options">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="config-section">
+            <h3>3. Choose Your Accommodation</h3>
+            <div class="stay-cards-list" id="cfg-stay-options">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="config-section">
+            <h3>4. Dining &amp; Meal Plan</h3>
+            <div class="option-cards-grid cols-3" id="cfg-meal-options">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="config-section">
+            <h3>5. Curated Experiences &amp; Add-Ons</h3>
+            <div class="addons-grid" id="cfg-addon-options">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Summary, Itinerary Preview & Confirmation -->
+        <aside class="configurator-summary">
+          <div class="summary-card">
+            <div class="summary-tabs">
+              <button type="button" class="summary-tab active" data-tab="pricing">Selection Summary</button>
+              <button type="button" class="summary-tab" data-tab="itinerary">Sample Itinerary</button>
+            </div>
+
+            <div class="summary-panel active" id="tab-pricing">
+              <div class="summary-route">
+                <strong id="sum-dest-name"></strong>
+                <span id="sum-meta-line"></span>
+              </div>
+
+              <dl class="price-breakdown" id="sum-breakdown">
+                <!-- Itemized rows populated dynamically -->
+              </dl>
+
+              <div class="summary-total-box">
+                <div>
+                  <span class="total-label">Estimated Total</span>
+                  <small id="sum-per-person"></small>
+                </div>
+                <strong class="total-figure" id="sum-total-price"></strong>
+              </div>
+
+              <div class="summary-perks" id="sum-perks"></div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-accent btn-block" id="confirm-selection-btn">
+                  Confirm Travel Selection
+                </button>
+                <button type="button" class="btn btn-primary-outline btn-block" id="save-shortlist-modal-btn">
+                  Save to Shortlist
+                </button>
+              </div>
+            </div>
+
+            <div class="summary-panel" id="tab-itinerary">
+              <p class="itinerary-intro" id="itinerary-intro"></p>
+              <ol class="itinerary-timeline" id="itinerary-timeline">
+                <!-- Populated dynamically -->
+              </ol>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Pass Modal -->
+  <div class="modal-backdrop hidden" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-shell confirmation-shell">
+      <button type="button" class="modal-close" id="close-confirmation-btn" aria-label="Close confirmation">✕</button>
+      <div class="confirm-header">
+        <span class="confirm-badge">✓ Travel Selection Ready</span>
+        <h2 id="confirm-title">Your Custom Journey Pass</h2>
+        <p id="confirm-ref-code"></p>
+      </div>
+      <div class="confirm-body" id="confirm-body"></div>
+      <div class="confirm-footer">
+        <button type="button" class="btn btn-primary-outline" id="confirm-print-btn">Print / Save PDF</button>
+        <button type="button" class="btn btn-accent" id="confirm-done-btn">Done Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div class="modal-backdrop hidden" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-shell compare-shell">
+      <button type="button" class="modal-close" id="close-compare-btn" aria-label="Close comparison">✕</button>
+      <div class="compare-modal-head">
+        <span class="section-kicker">Decision Matrix</span>
+        <h2 id="compare-modal-title">Compare Selected Destinations</h2>
+      </div>
+      <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- Saved Shortlist Slide-over Drawer -->
+  <div class="drawer-backdrop hidden" id="shortlist-drawer" role="dialog" aria-modal="true" aria-labelledby="shortlist-drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <span class="section-kicker">Your Shortlist</span>
+          <h2 id="shortlist-drawer-title">Saved Travel Selections</h2>
+        </div>
+        <button type="button" class="modal-close static" id="close-shortlist-btn" aria-label="Close shortlist">✕</button>
+      </div>
+      <div class="drawer-body" id="shortlist-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast-notification" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
